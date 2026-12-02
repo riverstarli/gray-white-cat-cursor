@@ -2,7 +2,7 @@
 
 一套适用于 Windows 10 / 11 的微像素鼠标指针。灰白猫会趴着守住箭头、蹭一蹭文本光标，也会在拉扯缩放箭头时露出小尖牙。15 种系统指针状态各有一幅独立的静态图案。
 
-**[下载最新版猫猫Windows指针（Windows EXE）](https://github.com/riverstarli/gray-white-cat-cursor/releases/latest/download/猫猫Windows指针.exe)**
+**[下载最新版猫猫Windows指针（Windows EXE）](https://github.com/riverstarli/gray-white-cat-cursor/releases/latest/download/CatWindowsCursor.exe)**
 
 ## 15 种指针设计
 
@@ -12,7 +12,7 @@
 
 ## 使用方法
 
-1. 下载并双击 `猫猫Windows指针.exe`。
+1. 下载并双击 `CatWindowsCursor.exe`。
 2. 点击「应用猫猫Windows指针」。程序将指针保存到当前账户的本地应用数据目录，无需管理员权限。
 3. 关闭窗口后，指针仍然有效。需要换回去时，重新打开程序即可。
 
