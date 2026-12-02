@@ -66,7 +66,7 @@ internal class Theme {
        if(mode==2)Restore(k,XElement.Load(Backup));
        else if(mode==0){
          foreach(var role in Roles.Take(15))k.SetValue(role,Asset(role));
-         k.SetValue("","猫猫指针");k.SetValue("Scheme Source",1);
+         k.SetValue("","猫猫Windows指针");k.SetValue("Scheme Source",1);
        }else{
          using(var schemes=Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Control Panel\Cursors\Schemes")){
            var raw=schemes==null?null:schemes.GetValue("Windows Aero") as string;
@@ -92,29 +92,29 @@ internal class MainWindow:Form{
  protected override void OnResize(EventArgs e){base.OnResize(e);if(WindowState==FormWindowState.Minimized && tray!=null && tray.Visible)Hide();}
  protected override void Dispose(bool disposing){if(disposing){tray.Visible=false;tray.Dispose();trayMenu.Dispose();}base.Dispose(disposing);}
  MainWindow(){
-  Text="猫猫指针";Font=new Font("Microsoft YaHei UI",10);AutoScaleMode=AutoScaleMode.Dpi;
+  Text="猫猫Windows指针";Font=new Font("Microsoft YaHei UI",10);AutoScaleMode=AutoScaleMode.Dpi;
   ClientSize=new Size(430,280);FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
   var img=new PictureBox{Left=18,Top=13,Width=92,Height=92,SizeMode=PictureBoxSizeMode.Zoom};
   using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("preview.png"))using(var pic=Image.FromStream(stream))img.Image=new Bitmap(pic);
   Controls.Add(img);
-  Controls.Add(new Label{Text="灰白猫猫指针",Font=new Font(Font.FontFamily,17,FontStyle.Bold),Left=116,Top=27,AutoSize=true});
+  Controls.Add(new Label{Text="猫猫Windows指针",Font=new Font(Font.FontFamily,17,FontStyle.Bold),Left=116,Top=27,AutoSize=true});
   Controls.Add(new Label{Text="15 种动作 · Windows 鼠标指针",Left=118,Top=65,AutoSize=true});
   status.SetBounds(22,112,390,45);Controls.Add(status);
-  var cat=new Button();Add(cat,"应用猫猫指针",22,165,184,0);
+  var cat=new Button();Add(cat,"应用猫猫Windows指针",22,165,184,0);
   Add(new Button(),"使用 Windows 默认指针",219,165,188,1);
   Add(original,"恢复首次切换前的方案",22,220,385,2);
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("cat.ico"))using(var all=new Icon(s)){
    tray.Icon=new Icon(all,SystemInformation.SmallIconSize);
   }
-  tray.Text="猫猫指针 · 双击打开";
-  trayMenu.Items.Add("打开猫猫指针",null,delegate{ShowWindow();});
+  tray.Text="猫猫Windows指针 · 双击打开";
+  trayMenu.Items.Add("打开猫猫Windows指针",null,delegate{ShowWindow();});
   trayMenu.Items.Add("退出程序",null,delegate{Close();});
   tray.ContextMenuStrip=trayMenu;tray.DoubleClick+=delegate{ShowWindow();};tray.Visible=true;
   UpdateState(null);
  }
  void Add(Button b,string title,int x,int y,int w,int mode){b.Text=title;b.SetBounds(x,y,w,41);Controls.Add(b);
-  b.Click+=delegate{try{theme.Apply(mode);UpdateState(new[]{"猫猫指针已应用，关闭此窗口后仍然有效。","已切换到 Windows 默认指针。","已恢复首次切换前的指针方案。"}[mode]);}catch(Exception e){UpdateState("切换失败。"+e.Message);}};}
- void UpdateState(string msg){status.Text=msg??(theme.Active()?"当前正在使用猫猫指针。":"点击下方按钮即可切换当前账户的指针。");original.Enabled=File.Exists(theme.Backup);}
+  b.Click+=delegate{try{theme.Apply(mode);UpdateState(new[]{"猫猫Windows指针已应用，关闭此窗口后仍然有效。","已切换到 Windows 默认指针。","已恢复首次切换前的指针方案。"}[mode]);}catch(Exception e){UpdateState("切换失败。"+e.Message);}};}
+ void UpdateState(string msg){status.Text=msg??(theme.Active()?"当前正在使用猫猫Windows指针。":"点击下方按钮即可切换当前账户的指针。");original.Enabled=File.Exists(theme.Backup);}
  [STAThread]static void Main(){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new MainWindow());}
 }
